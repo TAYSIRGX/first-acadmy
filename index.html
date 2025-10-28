@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة الكلية |  TG </title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- شاشة تسجيل الدخول -->
+        <div id="login-screen" class="active-section">
+            <div class="login-container">
+                <div class="login-header">
+                    <div class="logo">
+                        <img src="https://via.placeholder.com/100" alt="شعار الكلية">
+                        <h1>نظام إدارة الكلية</h1>
+                    </div>
+                    <p class="welcome-text">مرحباً بك في النظام الإلكتروني للكلية</p>
+                </div>
+                <div class="login-form">
+                    <h2>تسجيل الدخول</h2>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="student-id">الرقم الجامعي</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="student-id" placeholder="أدخل الرقم الجامعي" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">كلمة المرور</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="password" placeholder="أدخل كلمة المرور" required>
+                            </div>
+                        </div>
+                        <div class="form-options">
+                            <div class="remember-me">
+                                <input type="checkbox" id="remember">
+                                <label for="remember">تذكرني</label>
+                            </div>
+                            <a href="#" class="forgot-password">نسيت كلمة المرور؟</a>
+                        </div>
+                        <button type="submit" class="btn-login">تسجيل الدخول</button>
+                        <div id="login-error" class="login-error"></div>
+                    </form>
+                </div>
+                <div class="login-footer">
+                    <p>تحتاج مساعدة؟ <a href="#">تواصل مع الدعم الفني</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- الصفحة الرئيسية بعد تسجيل الدخول -->
+        <div id="dashboard" class="hidden-section">
+            <header class="main-header">
+                <div class="header-container">
+                    <div class="logo-small">
+                        <img src="https://via.placeholder.com/40" alt="شعار الكلية">
+                        <h2>نظام الكلية</h2>
+                    </div>
+                    <div class="user-menu">
+                        <div class="notifications">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-count">3</span>
+                        </div>
+                        <div class="user-profile">
+                            <img src="https://via.placeholder.com/40" alt="صورة المستخدم">
+                            <span class="user-name">اسم الطالب</span>
+                            <i class="fas fa-chevron-down"></i>
+                            <div class="dropdown-menu">
+                                <a href="#"><i class="fas fa-user"></i> الملف الشخصي</a>
+                                <a href="#"><i class="fas fa-cog"></i> الإعدادات</a>
+                                <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a>
+                            </div>
+                        </div>
+                        <button class="theme-toggle">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        <button class="mobile-menu-toggle">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-container">
+                <aside class="sidebar">
+                    <nav class="main-nav">
+                        <ul>
+                            <li class="active"><a href="#overview" data-section="overview"><i class="fas fa-home"></i> الرئيسية</a></li>
+                            <li><a href="#profile" data-section="profile"><i class="fas fa-user"></i> الملف الشخصي</a></li>
+                            <li><a href="#grades" data-section="grades"><i class="fas fa-graduation-cap"></i> الدرجات</a></li>
+                            <li><a href="#attendance" data-section="attendance"><i class="fas fa-calendar-check"></i> الغياب</a></li>
+                            <li><a href="#schedule" data-section="schedule"><i class="fas fa-calendar-alt"></i> الجدول الدراسي</a></li>
+                            <li><a href="#courses" data-section="courses"><i class="fas fa-book"></i> المقررات</a></li>
+                            <li><a href="#messages" data-section="messages"><i class="fas fa-envelope"></i> الرسائل</a></li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <main class="main-content">
+                    <!-- نظرة عامة -->
+                    <section id="overview" class="dashboard-section active-section">
+                        <h2 class="section-title">نظرة عامة</h2>
+                        <!-- إحصائيات الطلاب -->
+                        <div class="overview-stats student-only">
+                            <div class="stat-card">
+                                <div class="stat-icon"><i class="fas fa-book"></i></div>
+                                <div class="stat-info">
+                                    <h3>المقررات المسجلة</h3>
+                                    <p class="stat-value">6</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon"><i class="fas fa-graduation-cap"></i></div>
+                                <div class="stat-info">
+                                    <h3>المعدل التراكمي</h3>
+                                    <p class="stat-value">3.75</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                                <div class="stat-info">
+                                    <h3>نسبة الحضور</h3>
+                                    <p class="stat-value">92%</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                                <div class="stat-info">
+                                    <h3>الساعات المعتمدة</h3>
+                                    <p class="stat-value">18/120</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- إحصائيات الأساتذة -->
+                        <div class="overview-stats professor-only" style="display: none;">
+                            <div class="stat-card">
+                                <div class="stat-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                                <div class="stat-info">
+                                    <h3>المقررات المدرسة</h3>
+                                    <p class="stat-value">5</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                                <div class="stat-info">
+                                    <h3>عدد الطلاب</h3>
+                                    <p class="stat-value">150</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon"><i class="fas fa-clipboard-check"></i></div>
+                                <div class="stat-info">
+                                    <h3>الواجبات المعلقة</h3>
+                                    <p class="stat-value">12</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
+                                <div class="stat-info">
+                                    <h3>المحاضرات هذا الأسبوع</h3>
+                                    <p class="stat-value">8</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- إحصائيات المدير -->
+                        <div class="overview-stats admin-only" style="display: none;">
+                            <div class="stat-card">
+                                <div class="stat-icon"><i class="fas fa-university"></i></div>
+                                <div class="stat-info">
+                                    <h3>إجمالي الطلاب</h3>
+                                    <p class="stat-value">2,450</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon"><i class="fas fa-user-tie"></i></div>
+                                <div class="stat-info">
+                                    <h3>أعضاء هيئة التدريس</h3>
+                                    <p class="stat-value">85</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon"><i class="fas fa-book-open"></i></div>
+                                <div class="stat-info">
+                                    <h3>المقررات المتاحة</h3>
+                                    <p class="stat-value">120</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                                <div class="stat-info">
+                                    <h3>معدل النجاح العام</h3>
+                                    <p class="stat-value">87%</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- أنشطة الطلاب -->
+                        <div class="recent-activity student-only">
+                            <h3>آخر النشاطات</h3>
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-icon"><i class="fas fa-file-alt"></i></div>
+                                    <div class="activity-details">
+                                        <h4>تم نشر نتيجة الاختبار النصفي</h4>
+                                        <p>مقرر برمجة الحاسب - د. محمد أحمد</p>
+                                        <span class="activity-time">منذ ساعتين</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon"><i class="fas fa-exclamation-circle"></i></div>
+                                    <div class="activity-details">
+                                        <h4>تنبيه بشأن الغياب</h4>
+                                        <p>مقرر الرياضيات المتقدمة - تجاوزت الحد المسموح</p>
+                                        <span class="activity-time">منذ يوم واحد</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon"><i class="fas fa-book"></i></div>
+                                    <div class="activity-details">
+                                        <h4>تم إضافة مصادر تعليمية جديدة</h4>
+                                        <p>مقرر هندسة البرمجيات - د. سارة محمود</p>
+                                        <span class="activity-time">منذ 3 أيام</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- أنشطة الأساتذة -->
+                        <div class="recent-activity professor-only" style="display: none;">
+                            <h3>آخر النشاطات</h3>
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-icon"><i class="fas fa-clipboard-check"></i></div>
+                                    <div class="activity-details">
+                                        <h4>تم تصحيح 25 ورقة امتحان</h4>
+                                        <p>مقرر برمجة الحاسب - الاختبار النصفي</p>
+                                        <span class="activity-time">منذ ساعة واحدة</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon"><i class="fas fa-upload"></i></div>
+                                    <div class="activity-details">
+                                        <h4>تم رفع محاضرة جديدة</h4>
+                                        <p>مقرر هندسة البرمجيات - الوحدة الخامسة</p>
+                                        <span class="activity-time">منذ 4 ساعات</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon"><i class="fas fa-users"></i></div>
+                                    <div class="activity-details">
+                                        <h4>طلب اجتماع من 5 طلاب</h4>
+                                        <p>ساعات مكتبية - مناقشة المشروع النهائي</p>
+                                        <span class="activity-time">منذ يوم واحد</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- أنشطة المدير -->
+                        <div class="recent-activity admin-only" style="display: none;">
+                            <h3>آخر النشاطات</h3>
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-icon"><i class="fas fa-user-plus"></i></div>
+                                    <div class="activity-details">
+                                        <h4>تم تسجيل 15 طالب جديد</h4>
+                                        <p>كلية الهندسة - الفصل الدراسي الجديد</p>
+                                        <span class="activity-time">منذ ساعتين</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon"><i class="fas fa-chart-bar"></i></div>
+                                    <div class="activity-details">
+                                        <h4>تم إنشاء تقرير الأداء الشهري</h4>
+                                        <p>إحصائيات الطلاب والأساتذة - أبريل 2024</p>
+                                        <span class="activity-time">منذ 6 ساعات</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon"><i class="fas fa-cog"></i></div>
+                                    <div class="activity-details">
+                                        <h4>تحديث إعدادات النظام</h4>
+                                        <p>تحسينات الأمان وإضافة ميزات جديدة</p>
+                                        <span class="activity-time">منذ يوم واحد</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="upcoming-events">
+                            <h3>المواعيد القادمة</h3>
+                            <div class="events-list">
+                                <div class="event-item">
+                                    <div class="event-date">
+                                        <span class="day">15</span>
+                                        <span class="month">مايو</span>
+                                    </div>
+                                    <div class="event-details">
+                                        <h4>اختبار نهائي</h4>
+                                        <p>مقرر برمجة الحاسب - قاعة 305</p>
+                                        <span class="event-time">10:00 صباحاً</span>
+                                    </div>
+                                </div>
+                                <div class="event-item">
+                                    <div class="event-date">
+                                        <span class="day">18</span>
+                                        <span class="month">مايو</span>
+                                    </div>
+                                    <div class="event-details">
+                                        <h4>تسليم مشروع</h4>
+                                        <p>مقرر هندسة البرمجيات</p>
+                                        <span class="event-time">11:59 مساءً</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- الملف الشخصي -->
+                    <section id="profile" class="dashboard-section">
+                        <h2 class="section-title">الملف الشخصي</h2>
+                        <div class="profile-container">
+                            <div class="profile-header">
+                                <div class="profile-avatar">
+                                    <img id="user-avatar" src="https://randomuser.me/api/portraits/men/1.jpg" alt="صورة المستخدم">
+                                    <button class="change-avatar-btn">
+                                        <i class="fas fa-camera"></i>
+                                    </button>
+                                </div>
+                                <div class="profile-basic-info">
+                                    <h3 id="profile-name">محمد أحمد</h3>
+                                    <p id="profile-id">الرقم الجامعي: 20230123</p>
+                                    <p id="profile-department">علوم الحاسب - المستوى الثالث</p>
+                                </div>
+                            </div>
+
+                            <div class="profile-details">
+                                <div class="profile-section">
+                                    <h4><i class="fas fa-user"></i> المعلومات الشخصية</h4>
+                                    <div class="profile-form">
+                                        <div class="form-group">
+                                            <label>الاسم الكامل</label>
+                                            <input type="text" id="profile-fullname" value="محمد أحمد" readonly>
+                                            <button class="edit-btn" onclick="toggleEdit('profile-fullname')">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>البريد الإلكتروني</label>
+                                            <input type="email" id="profile-email" value="mohamed.ahmed@college.edu.sa" readonly>
+                                            <button class="edit-btn" onclick="toggleEdit('profile-email')">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>رقم الهاتف</label>
+                                            <input type="tel" id="profile-phone" value="+966501234567" readonly>
+                                            <button class="edit-btn" onclick="toggleEdit('profile-phone')">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="profile-section">
+                                    <h4><i class="fas fa-graduation-cap"></i> المعلومات الأكاديمية</h4>
+                                    <div class="academic-info">
+                                        <div class="info-item">
+                                            <span class="label">الكلية:</span>
+                                            <span class="value">كلية الحاسب وتقنية المعلومات</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="label">القسم:</span>
+                                            <span class="value" id="profile-dept">علوم الحاسب</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="label">المستوى:</span>
+                                            <span class="value" id="profile-level">المستوى الثالث</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="label">المعدل التراكمي:</span>
+                                            <span class="value gpa-value">3.75</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span class="label">الساعات المكتسبة:</span>
+                                            <span class="value">78 ساعة</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="profile-section">
+                                    <h4><i class="fas fa-cog"></i> إعدادات الحساب</h4>
+                                    <div class="account-settings">
+                                        <div class="setting-item">
+                                            <label>تغيير كلمة المرور</label>
+                                            <button class="btn btn-secondary" onclick="showChangePasswordModal()">
+                                                <i class="fas fa-key"></i> تغيير كلمة المرور
+                                            </button>
+                                        </div>
+                                        <div class="setting-item">
+                                            <label>الإشعارات</label>
+                                            <div class="toggle-switch">
+                                                <input type="checkbox" id="notifications-toggle" checked>
+                                                <label for="notifications-toggle"></label>
+                                            </div>
+                                        </div>
+                                        <div class="setting-item">
+                                            <label>الوضع المظلم</label>
+                                            <div class="toggle-switch">
+                                                <input type="checkbox" id="dark-mode-toggle">
+                                                <label for="dark-mode-toggle"></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="profile-actions">
+                                    <button class="btn btn-primary" onclick="saveProfile()">
+                                        <i class="fas fa-save"></i> حفظ التغييرات
+                                    </button>
+                                    <button class="btn btn-secondary" onclick="resetProfile()">
+                                        <i class="fas fa-undo"></i> إلغاء التغييرات
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- الدرجات -->
+                    <section id="grades" class="dashboard-section">
+                        <h2 class="section-title">الدرجات</h2>
+                        <div class="semester-selector">
+                            <label for="semester-select">الفصل الدراسي:</label>
+                            <select id="semester-select">
+                                <option value="current">الفصل الحالي (ربيع 2023)</option>
+                                <option value="fall2022">خريف 2022</option>
+                                <option value="spring2022">ربيع 2022</option>
+                            </select>
+                        </div>
+
+                        <div class="grades-summary">
+                            <div class="summary-card">
+                                <h3>المعدل الفصلي</h3>
+                                <p class="grade-value">3.85</p>
+                            </div>
+                            <div class="summary-card">
+                                <h3>المعدل التراكمي</h3>
+                                <p class="grade-value">3.75</p>
+                            </div>
+                            <div class="summary-card">
+                                <h3>الساعات المسجلة</h3>
+                                <p class="grade-value">18</p>
+                            </div>
+                            <div class="summary-card">
+                                <h3>الساعات المجتازة</h3>
+                                <p class="grade-value">60</p>
+                            </div>
+                        </div>
+
+                        <div class="grades-table-container">
+                            <table class="grades-table">
+                                <thead>
+                                    <tr>
+                                        <th>رمز المقرر</th>
+                                        <th>اسم المقرر</th>
+                                        <th>الساعات</th>
+                                        <th>أعمال السنة</th>
+                                        <th>الاختبار النهائي</th>
+                                        <th>المجموع</th>
+                                        <th>التقدير</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>CS101</td>
+                                        <td>مقدمة في علوم الحاسب</td>
+                                        <td>3</td>
+                                        <td>28/30</td>
+                                        <td>65/70</td>
+                                        <td>93/100</td>
+                                        <td><span class="grade-a">A</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>MATH201</td>
+                                        <td>الرياضيات المتقدمة</td>
+                                        <td>4</td>
+                                        <td>25/30</td>
+                                        <td>58/70</td>
+                                        <td>83/100</td>
+                                        <td><span class="grade-b">B</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>ENG102</td>
+                                        <td>اللغة الإنجليزية التقنية</td>
+                                        <td>2</td>
+                                        <td>29/30</td>
+                                        <td>68/70</td>
+                                        <td>97/100</td>
+                                        <td><span class="grade-a-plus">A+</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>CS205</td>
+                                        <td>هياكل البيانات</td>
+                                        <td>3</td>
+                                        <td>27/30</td>
+                                        <td>60/70</td>
+                                        <td>87/100</td>
+                                        <td><span class="grade-b-plus">B+</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>SE301</td>
+                                        <td>هندسة البرمجيات</td>
+                                        <td>3</td>
+                                        <td>26/30</td>
+                                        <td>62/70</td>
+                                        <td>88/100</td>
+                                        <td><span class="grade-b-plus">B+</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>CS310</td>
+                                        <td>برمجة تطبيقات الويب</td>
+                                        <td>3</td>
+                                        <td>30/30</td>
+                                        <td>66/70</td>
+                                        <td>96/100</td>
+                                        <td><span class="grade-a">A</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="grade-chart">
+                            <h3>توزيع الدرجات</h3>
+                            <div class="chart-container">
+                                <!-- هنا سيتم إضافة رسم بياني لتوزيع الدرجات باستخدام JavaScript -->
+                                <div class="placeholder-chart">
+                                    <div class="chart-bar" style="height: 90%;" data-grade="A+"></div>
+                                    <div class="chart-bar" style="height: 70%;" data-grade="A"></div>
+                                    <div class="chart-bar" style="height: 50%;" data-grade="B+"></div>
+                                    <div class="chart-bar" style="height: 30%;" data-grade="B"></div>
+                                    <div class="chart-bar" style="height: 10%;" data-grade="C+"></div>
+                                    <div class="chart-bar" style="height: 5%;" data-grade="C"></div>
+                                    <div class="chart-bar" style="height: 0%;" data-grade="D"></div>
+                                    <div class="chart-bar" style="height: 0%;" data-grade="F"></div>
+                                </div>
+                                <div class="chart-labels">
+                                    <span>A+</span>
+                                    <span>A</span>
+                                    <span>B+</span>
+                                    <span>B</span>
+                                    <span>C+</span>
+                                    <span>C</span>
+                                    <span>D</span>
+                                    <span>F</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- الغياب -->
+                    <section id="attendance" class="dashboard-section">
+                        <h2 class="section-title">سجل الغياب</h2>
+                        
+                        <div class="attendance-summary">
+                            <div class="summary-card">
+                                <h3>نسبة الحضور الكلية</h3>
+                                <div class="attendance-progress">
+                                    <div class="progress-bar" style="width: 92%;">92%</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="attendance-table-container">
+                            <table class="attendance-table">
+                                <thead>
+                                    <tr>
+                                        <th>المقرر</th>
+                                        <th>عدد المحاضرات</th>
+                                        <th>الحضور</th>
+                                        <th>الغياب</th>
+                                        <th>نسبة الحضور</th>
+                                        <th>الحالة</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>مقدمة في علوم الحاسب</td>
+                                        <td>15</td>
+                                        <td>14</td>
+                                        <td>1</td>
+                                        <td>
+                                            <div class="progress-bar small" style="width: 93%;">93%</div>
+                                        </td>
+                                        <td><span class="status-good">جيد</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>الرياضيات المتقدمة</td>
+                                        <td>18</td>
+                                        <td>15</td>
+                                        <td>3</td>
+                                        <td>
+                                            <div class="progress-bar small" style="width: 83%;">83%</div>
+                                        </td>
+                                        <td><span class="status-warning">تحذير</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>اللغة الإنجليزية التقنية</td>
+                                        <td>12</td>
+                                        <td>12</td>
+                                        <td>0</td>
+                                        <td>
+                                            <div class="progress-bar small" style="width: 100%;">100%</div>
+                                        </td>
+                                        <td><span class="status-good">ممتاز</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>هياكل البيانات</td>
+                                        <td>16</td>
+                                        <td>15</td>
+                                        <td>1</td>
+                                        <td>
+                                            <div class="progress-bar small" style="width: 94%;">94%</div>
+                                        </td>
+                                        <td><span class="status-good">جيد</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>هندسة البرمجيات</td>
+                                        <td>14</td>
+                                        <td>12</td>
+                                        <td>2</td>
+                                        <td>
+                                            <div class="progress-bar small" style="width: 86%;">86%</div>
+                                        </td>
+                                        <td><span class="status-good">جيد</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>برمجة تطبيقات الويب</td>
+                                        <td>15</td>
+                                        <td>14</td>
+                                        <td>1</td>
+                                        <td>
+                                            <div class="progress-bar small" style="width: 93%;">93%</div>
+                                        </td>
+                                        <td><span class="status-good">جيد</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="attendance-details">
+                            <h3>تفاصيل الغياب</h3>
+                            <div class="details-container">
+                                <div class="course-attendance">
+                                    <h4>الرياضيات المتقدمة</h4>
+                                    <div class="absence-list">
+                                        <div class="absence-item">
+                                            <div class="absence-date">
+                                                <span class="day">5</span>
+                                                <span class="month">مارس</span>
+                                            </div>
+                                            <div class="absence-info">
+                                                <p>المحاضرة: المعادلات التفاضلية</p>
+                                                <p>الوقت: 10:00 - 12:00</p>
+                                            </div>
+                                        </div>
+                                        <div class="absence-item">
+                                            <div class="absence-date">
+                                                <span class="day">19</span>
+                                                <span class="month">مارس</span>
+                                            </div>
+                                            <div class="absence-info">
+                                                <p>المحاضرة: التكامل المتعدد</p>
+                                                <p>الوقت: 10:00 - 12:00</p>
+                                            </div>
+                                        </div>
+                                        <div class="absence-item">
+                                            <div class="absence-date">
+                                                <span class="day">2</span>
+                                                <span class="month">أبريل</span>
+                                            </div>
+                                            <div class="absence-info">
+                                                <p>المحاضرة: المتجهات والمصفوفات</p>
+                                                <p>الوقت: 10:00 - 12:00</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="course-attendance">
+                                    <h4>هندسة البرمجيات</h4>
+                                    <div class="absence-list">
+                                        <div class="absence-item">
+                                            <div class="absence-date">
+                                                <span class="day">12</span>
+                                                <span class="month">فبراير</span>
+                                            </div>
+                                            <div class="absence-info">
+                                                <p>المحاضرة: نماذج دورة حياة البرمجيات</p>
+                                                <p>الوقت: 1:00 - 3:00</p>
+                                            </div>
+                                        </div>
+                                        <div class="absence-item">
+                                            <div class="absence-date">
+                                                <span class="day">26</span>
+                                                <span class="month">مارس</span>
+                                            </div>
+                                            <div class="absence-info">
+                                                <p>المحاضرة: اختبار البرمجيات</p>
+                                                <p>الوقت: 1:00 - 3:00</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- الجدول الدراسي -->
+                    <section id="schedule" class="dashboard-section">
+                        <h2 class="section-title">الجدول الدراسي</h2>
+                        
+                        <div class="schedule-controls">
+                            <div class="week-navigation">
+                                <button class="btn-prev"><i class="fas fa-chevron-right"></i> الأسبوع السابق</button>
+                                <span class="current-week">الأسبوع الحالي (8-14 مايو)</span>
+                                <button class="btn-next">الأسبوع القادم <i class="fas fa-chevron-left"></i></button>
+                            </div>
+                            <div class="view-options">
+                                <button class="btn-view active" data-view="week">أسبوعي</button>
+                                <button class="btn-view" data-view="day">يومي</button>
+                            </div>
+                        </div>
+
+                        <div class="schedule-container">
+                            <div class="schedule-header">
+                                <div class="time-column">الوقت</div>
+                                <div class="day-column">الأحد</div>
+                                <div class="day-column">الإثنين</div>
+                                <div class="day-column">الثلاثاء</div>
+                                <div class="day-column">الأربعاء</div>
+                                <div class="day-column">الخميس</div>
+                            </div>
+                            <div class="schedule-body">
+                                <div class="time-slot">
+                                    <div class="time-label">8:00 - 10:00</div>
+                                    <div class="day-slot"></div>
+                                    <div class="day-slot">
+                                        <div class="course-event cs101">
+                                            <h4>مقدمة في علوم الحاسب</h4>
+                                            <p>د. محمد أحمد</p>
+                                            <p>قاعة 201</p>
+                                        </div>
+                                    </div>
+                                    <div class="day-slot"></div>
+                                    <div class="day-slot">
+                                        <div class="course-event cs101">
+                                            <h4>مقدمة في علوم الحاسب</h4>
+                                            <p>د. محمد أحمد</p>
+                                            <p>قاعة 201</p>
+                                        </div>
+                                    </div>
+                                    <div class="day-slot"></div>
+                                </div>
+                                <div class="time-slot">
+                                    <div class="time-label">10:00 - 12:00</div>
+                                    <div class="day-slot">
+                                        <div class="course-event math201">
+                                            <h4>الرياضيات المتقدمة</h4>
+                                            <p>د. أحمد محمود</p>
+                                            <p>قاعة 305</p>
+                                        </div>
+                                    </div>
+                                    <div class="day-slot"></div>
+                                    <div class="day-slot">
+                                        <div class="course-event math201">
+                                            <h4>الرياضيات المتقدمة</h4>
+                                            <p>د. أحمد محمود</p>
+                                            <p>قاعة 305</p>
+                                        </div>
+                                    </div>
+                                    <div class="day-slot"></div>
+                                    <div class="day-slot">
+                                        <div class="course-event math201">
+                                            <h4>الرياضيات المتقدمة</h4>
+                                            <p>د. أحمد محمود</p>
+                                            <p>قاعة 305</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="time-slot">
+                                    <div class="time-label">12:00 - 1:00</div>
+                                    <div class="day-slot break">استراحة</div>
+                                    <div class="day-slot break">استراحة</div>
+                                    <div class="day-slot break">استراحة</div>
+                                    <div class="day-slot break">استراحة</div>
+                                    <div class="day-slot break">استراحة</div>
+                                </div>
+                                <div class="time-slot">
+                                    <div class="time-label">1:00 - 3:00</div>
+                                    <div class="day-slot"></div>
+                                    <div class="day-slot">
+                                        <div class="course-event eng102">
+                                            <h4>اللغة الإنجليزية التقنية</h4>
+                                            <p>د. سارة علي</p>
+                                            <p>قاعة 105</p>
+                                        </div>
+                                    </div>
+                                    <div class="day-slot"></div>
+                                    <div class="day-slot">
+                                        <div class="course-event eng102">
+                                            <h4>اللغة الإنجليزية التقنية</h4>
+                                            <p>د. سارة علي</p>
+                                            <p>قاعة 105</p>
+                                        </div>
+                                    </div>
+                                    <div class="day-slot"></div>
+                                </div>
+                                <div class="time-slot">
+                                    <div class="time-label">3:00 - 5:00</div>
+                                    <div class="day-slot">
+                                        <div class="course-event cs205">
+                                            <h4>هياكل البيانات</h4>
+                                            <p>د. خالد عمر</p>
+                                            <p>معمل 3</p>
+                                        </div>
+                                    </div>
+                                    <div class="day-slot"></div>
+                                    <div class="day-slot">
+                                        <div class="course-event cs205">
+                                            <h4>هياكل البيانات</h4>
+                                            <p>د. خالد عمر</p>
+                                            <p>معمل 3</p>
+                                        </div>
+                                    </div>
+                                    <div class="day-slot"></div>
+                                    <div class="day-slot">
+                                        <div class="course-event se301">
+                                            <h4>هندسة البرمجيات</h4>
+                                            <p>د. سارة محمود</p>
+                                            <p>قاعة 202</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- المقررات -->
+                    <section id="courses" class="dashboard-section">
+                        <h2 class="section-title">المقررات الدراسية</h2>
+                        
+                        <div class="courses-controls">
+                            <div class="search-filter">
+                                <div class="search-box">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" placeholder="ابحث عن مقرر...">
+                                </div>
+                                <div class="filter-options">
+                                    <select id="course-filter">
+                                        <option value="all">جميع المقررات</option>
+                                        <option value="registered">المقررات المسجلة</option>
+                                        <option value="available">المقررات المتاحة</option>
+                                        <option value="completed">المقررات المكتملة</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="registration-status">
+                                <span class="status-label">حالة التسجيل:</span>
+                                <span class="status-value active">مفتوح</span>
+                                <span class="registration-date">ينتهي في: 15 مايو 2023</span>
+                            </div>
+                        </div>
+
+                        <div class="courses-container">
+                            <div class="registered-courses">
+                                <h3>المقررات المسجلة <span class="course-count">(6)</span></h3>
+                                <div class="course-cards">
+                                    <div class="course-card">
+                                        <div class="course-header">
+                                            <h4>CS101</h4>
+                                            <div class="course-actions">
+                                                <button class="btn-drop"><i class="fas fa-times"></i> حذف</button>
+                                            </div>
+                                        </div>
+                                        <div class="course-body">
+                                            <h3>مقدمة في علوم الحاسب</h3>
+                                            <p class="instructor">د. محمد أحمد</p>
+                                            <div class="course-details">
+                                                <span><i class="fas fa-clock"></i> 3 ساعات</span>
+                                                <span><i class="fas fa-calendar-alt"></i> الإثنين، الأربعاء</span>
+                                                <span><i class="fas fa-users"></i> 45 طالب</span>
+                                            </div>
+                                        </div>
+                                        <div class="course-footer">
+                                            <a href="#" class="btn-details">تفاصيل المقرر</a>
+                                        </div>
+                                    </div>
+                                    <div class="course-card">
+                                        <div class="course-header">
+                                            <h4>MATH201</h4>
+                                            <div class="course-actions">
+                                                <button class="btn-drop"><i class="fas fa-times"></i> حذف</button>
+                                            </div>
+                                        </div>
+                                        <div class="course-body">
+                                            <h3>الرياضيات المتقدمة</h3>
+                                            <p class="instructor">د. أحمد محمود</p>
+                                            <div class="course-details">
+                                                <span><i class="fas fa-clock"></i> 4 ساعات</span>
+                                                <span><i class="fas fa-calendar-alt"></i> الأحد، الثلاثاء، الخميس</span>
+                                                <span><i class="fas fa-users"></i> 38 طالب</span>
+                                            </div>
+                                        </div>
+                                        <div class="course-footer">
+                                            <a href="#" class="btn-details">تفاصيل المقرر</a>
+                                        </div>
+                                    </div>
+                                    <div class="course-card">
+                                        <div class="course-header">
+                                            <h4>ENG102</h4>
+                                            <div class="course-actions">
+                                                <button class="btn-drop"><i class="fas fa-times"></i> حذف</button>
+                                            </div>
+                                        </div>
+                                        <div class="course-body">
+                                            <h3>اللغة الإنجليزية التقنية</h3>
+                                            <p class="instructor">د. سارة علي</p>
+                                            <div class="course-details">
+                                                <span><i class="fas fa-clock"></i> 2 ساعات</span>
+                                                <span><i class="fas fa-calendar-alt"></i> الإثنين، الأربعاء</span>
+                                                <span><i class="fas fa-users"></i> 30 طالب</span>
+                                            </div>
+                                        </div>
+                                        <div class="course-footer">
+                                            <a href="#" class="btn-details">تفاصيل المقرر</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="course-cards">
+                                    <div class="course-card">
+                                        <div class="course-header">
+                                            <h4>CS205</h4>
+                                            <div class="course-actions">
+                                                <button class="btn-drop"><i class="fas fa-times"></i> حذف</button>
+                                            </div>
+                                        </div>
+                                        <div class="course-body">
+                                            <h3>هياكل البيانات</h3>
+                                            <p class="instructor">د. خالد عمر</p>
+                                            <div class="course-details">
+                                                <span><i class="fas fa-clock"></i> 3 ساعات</span>
+                                                <span><i class="fas fa-calendar-alt"></i> الأحد، الثلاثاء</span>
+                                                <span><i class="fas fa-users"></i> 35 طالب</span>
+                                            </div>
+                                        </div>
+                                        <div class="course-footer">
+                                            <a href="#" class="btn-details">تفاصيل المقرر</a>
+                                        </div>
+                                    </div>
+                                    <div class="course-card">
+                                        <div class="course-header">
+                                            <h4>SE301</h4>
+                                            <div class="course-actions">
+                                                <button class="btn-drop"><i class="fas fa-times"></i> حذف</button>
+                                            </div>
+                                        </div>
+                                        <div class="course-body">
+                                            <h3>هندسة البرمجيات</h3>
+                                            <p class="instructor">د. سارة محمود</p>
+                                            <div class="course-details">
+                                                <span><i class="fas fa-clock"></i> 3 ساعات</span>
+                                                <span><i class="fas fa-calendar-alt"></i> الخميس</span>
+                                                <span><i class="fas fa-users"></i> 28 طالب</span>
+                                            </div>
+                                        </div>
+                                        <div class="course-footer">
+                                            <a href="#" class="btn-details">تفاصيل المقرر</a>
+                                        </div>
+                                    </div>
+                                    <div class="course-card">
+                                        <div class="course-header">
+                                            <h4>CS310</h4>
+                                            <div class="course-actions">
+                                                <button class="btn-drop"><i class="fas fa-times"></i> حذف</button>
+                                            </div>
+                                        </div>
+                                        <div class="course-body">
+                                            <h3>برمجة تطبيقات الويب</h3>
+                                            <p class="instructor">د. عمر خالد</p>
+                                            <div class="course-details">
+                                                <span><i class="fas fa-clock"></i> 3 ساعات</span>
+                                                <span><i class="fas fa-calendar-alt"></i> الأحد، الثلاثاء</span>
+                                                <span><i class="fas fa-users"></i> 25 طالب</span>
+                                            </div>
+                                        </div>
+                                        <div class="course-footer">
+                                            <a href="#" class="btn-details">تفاصيل المقرر</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="available-courses">
+                                <h3>المقررات المتاحة للتسجيل <span class="course-count">(4)</span></h3>
+                                <div class="course-cards">
+                                    <div class="course-card">
+                                        <div class="course-header">
+                                            <h4>CS320</h4>
+                                            <div class="course-actions">
+                                                <button class="btn-register"><i class="fas fa-plus"></i> تسجيل</button>
+                                            </div>
+                                        </div>
+                                        <div class="course-body">
+                                            <h3>تطوير تطبيقات الهاتف</h3>
+                                            <p class="instructor">د. محمد سعيد</p>
+                                            <div class="course-details">
+                                                <span><i class="fas fa-clock"></i> 3 ساعات</span>
+                                                <span><i class="fas fa-calendar-alt"></i> الإثنين، الأربعاء</span>
+                                                <span><i class="fas fa-users"></i> 20/30 طالب</span>
+                                            </div>
+                                        </div>
+                                        <div class="course-footer">
+                                            <a href="#" class="btn-details">تفاصيل المقرر</a>
+                                        </div>
+                                    </div>
+                                    <div class="course-card">
+                                        <div class="course-header">
+                                            <h4>CS350</h4>
+                                            <div class="course-actions">
+                                                <button class="btn-register"><i class="fas fa-plus"></i> تسجيل</button>
+                                            </div>
+                                        </div>
+                                        <div class="course-body">
+                                            <h3>الذكاء الاصطناعي</h3>
+                                            <p class="instructor">د. أحمد فؤاد</p>
+                                            <div class="course-details">
+                                                <span><i class="fas fa-clock"></i> 3 ساعات</span>
+                                                <span><i class="fas fa-calendar-alt"></i> الأحد، الثلاثاء</span>
+                                                <span><i class="fas fa-users"></i> 15/25 طالب</span>
+                                            </div>
+                                        </div>
+                                        <div class="course-footer">
+                                            <a href="#" class="btn-details">تفاصيل المقرر</a>
+                                        </div>
+                                    </div>
+                                    <div class="course-card">
+                                        <div class="course-header">
+                                            <h4>MATH301</h4>
+                                            <div class="course-actions">
+                                                <button class="btn-register"><i class="fas fa-plus"></i> تسجيل</button>
+                                            </div>
+                                        </div>
+                                        <div class="course-body">
+                                            <h3>الإحصاء والاحتمالات</h3>
+                                            <p class="instructor">د. سمير محمد</p>
+                                            <div class="course-details">
+                                                <span><i class="fas fa-clock"></i> 3 ساعات</span>
+                                                <span><i class="fas fa-calendar-alt"></i> الإثنين، الأربعاء</span>
+                                                <span><i class="fas fa-users"></i> 25/40 طالب</span>
+                                            </div>
+                                        </div>
+                                        <div class="course-footer">
+                                            <a href="#" class="btn-details">تفاصيل المقرر</a>
+                                        </div>
+                                    </div>
+                                    <div class="course-card">
+                                        <div class="course-header">
+                                            <h4>CS330</h4>
+                                            <div class="course-actions">
+                                                <button class="btn-register"><i class="fas fa-plus"></i> تسجيل</button>
+                                            </div>
+                                        </div>
+                                        <div class="course-body">
+                                            <h3>أمن المعلومات</h3>
+                                            <p class="instructor">د. خالد محمود</p>
+                                            <div class="course-details">
+                                                <span><i class="fas fa-clock"></i> 3 ساعات</span>
+                                                <span><i class="fas fa-calendar-alt"></i> الخميس</span>
+                                                <span><i class="fas fa-users"></i> 18/30 طالب</span>
+                                            </div>
+                                        </div>
+                                        <div class="course-footer">
+                                            <a href="#" class="btn-details">تفاصيل المقرر</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- الرسائل -->
+                    <section id="messages" class="dashboard-section">
+                        <h2 class="section-title">الرسائل</h2>
+                        
+                        <div class="messages-container">
+                            <div class="messages-sidebar">
+                                <div class="messages-search">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" placeholder="بحث في الرسائل...">
+                                </div>
+                                <div class="messages-tabs">
+                                    <button class="tab-btn active" data-tab="inbox">الوارد <span class="count">5</span></button>
+                                    <button class="tab-btn" data-tab="sent">المرسلة <span class="count">2</span></button>
+                                    <button class="tab-btn" data-tab="archived">الأرشيف <span class="count">8</span></button>
+                                </div>
+                                <div class="messages-list">
+                                    <div class="message-preview active">
+                                        <div class="sender-avatar">
+                                            <img src="https://via.placeholder.com/40" alt="صورة المرسل">
+                                        </div>
+                                        <div class="message-info">
+                                            <div class="message-header">
+                                                <h4>د. محمد أحمد</h4>
+                                                <span class="message-time">10:30 ص</span>
+                                            </div>
+                                            <p class="message-subject">تذكير بموعد الاختبار النصفي</p>
+                                            <p class="message-preview-text">أود تذكيركم بأن الاختبار النصفي لمقرر مقدمة في علوم الحاسب سيكون...</p>
+                                        </div>
+                                    </div>
+                                    <div class="message-preview unread">
+                                        <div class="sender-avatar">
+                                            <img src="https://via.placeholder.com/40" alt="صورة المرسل">
+                                        </div>
+                                        <div class="message-info">
+                                            <div class="message-header">
+                                                <h4>د. سارة محمود</h4>
+                                                <span class="message-time">أمس</span>
+                                            </div>
+                                            <p class="message-subject">ملاحظات حول المشروع</p>
+                                            <p class="message-preview-text">بعد مراجعة مشروعك في مقرر هندسة البرمجيات، لدي بعض الملاحظات...</p>
+                                        </div>
+                                    </div>
+                                    <div class="message-preview unread">
+                                        <div class="sender-avatar">
+                                            <img src="https://via.placeholder.com/40" alt="صورة المرسل">
+                                        </div>
+                                        <div class="message-info">
+                                            <div class="message-header">
+                                                <h4>إدارة شؤون الطلاب</h4>
+                                                <span class="message-time">أمس</span>
+                                            </div>
+                                            <p class="message-subject">تحديث بيانات الطالب</p>
+                                            <p class="message-preview-text">نرجو منكم تحديث بياناتكم الشخصية في النظام قبل نهاية الأسبوع...</p>
+                                        </div>
+                                    </div>
+                                    <div class="message-preview">
+                                        <div class="sender-avatar">
+                                            <img src="https://via.placeholder.com/40" alt="صورة المرسل">
+                                        </div>
+                                        <div class="message-info">
+                                            <div class="message-header">
+                                                <h4>د. خالد عمر</h4>
+                                                <span class="message-time">2 مايو</span>
+                                            </div>
+                                            <p class="message-subject">مصادر إضافية للمقرر</p>
+                                            <p class="message-preview-text">أرفق لكم بعض المصادر الإضافية التي قد تساعدكم في فهم موضوع...</p>
+                                        </div>
+                                    </div>
+                                    <div class="message-preview">
+                                        <div class="sender-avatar">
+                                            <img src="https://via.placeholder.com/40" alt="صورة المرسل">
+                                        </div>
+                                        <div class="message-info">
+                                            <div class="message-header">
+                                                <h4>نادي البرمجة</h4>
+                                                <span class="message-time">28 أبريل</span>
+                                            </div>
+                                            <p class="message-subject">دعوة لحضور ورشة عمل</p>
+                                            <p class="message-preview-text">يسرنا دعوتكم لحضور ورشة عمل حول تطوير تطبيقات الويب...</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <div class="message-title">
+                                        <h3>تذكير بموعد الاختبار النصفي</h3>
+                                        <div class="message-meta">
+                                            <span class="from">من: د. محمد أحمد</span>
+                                            <span class="to">إلى: طلاب مقرر مقدمة في علوم الحاسب</span>
+                                            <span class="date">التاريخ: 8 مايو 2023، 10:30 ص</span>
+                                        </div>
+                                    </div>
+                                    <div class="message-actions">
+                                        <button class="btn-reply"><i class="fas fa-reply"></i> رد</button>
+                                        <button class="btn-forward"><i class="fas fa-share"></i> إعادة توجيه</button>
+                                        <button class="btn-archive"><i class="fas fa-archive"></i> أرشفة</button>
+                                        <button class="btn-delete"><i class="fas fa-trash"></i> حذف</button>
+                                    </div>
+                                </div>
+                                <div class="message-body">
+                                    <p>السلام عليكم ورحمة الله وبركاته،</p>
+                                    <p>أود تذكيركم بأن الاختبار النصفي لمقرر مقدمة في علوم الحاسب (CS101) سيكون يوم الإثنين القادم الموافق 15 مايو 2023، من الساعة 10:00 صباحاً وحتى 12:00 ظهراً في قاعة 305.</p>
+                                    <p>سيغطي الاختبار جميع الموضوعات التي تمت دراستها حتى الأسبوع السادس، وتشمل:</p>
+                                    <ul>
+                                        <li>مقدمة في نظم الحاسب</li>
+                                        <li>أساسيات البرمجة</li>
+                                        <li>هياكل التحكم (التكرار والشرط)</li>
+                                        <li>المصفوفات والدوال</li>
+                                    </ul>
+                                    <p>يرجى الالتزام بالحضور قبل موعد الاختبار بـ 15 دقيقة على الأقل، وإحضار البطاقة الجامعية.</p>
+                                    <p>للاستعداد للاختبار، يمكنكم مراجعة المحاضرات السابقة والتمارين المحلولة المتاحة على منصة المقرر.</p>
+                                    <p>إذا كان لديكم أي استفسارات، يرجى التواصل معي خلال الساعات المكتبية أو عبر البريد الإلكتروني.</p>
+                                    <p>مع تمنياتي للجميع بالتوفيق،</p>
+                                    <p>د. محمد أحمد<br>أستاذ مقرر مقدمة في علوم الحاسب</p>
+                                </div>
+                                <div class="message-attachments">
+                                    <h4>المرفقات (1)</h4>
+                                    <div class="attachment">
+                                        <i class="fas fa-file-pdf"></i>
+                                        <span class="attachment-name">نموذج_اختبار_سابق.pdf</span>
+                                        <a href="#" class="btn-download"><i class="fas fa-download"></i> تنزيل</a>
+                                    </div>
+                                </div>
+                                <div class="reply-form">
+                                    <h4>الرد</h4>
+                                    <textarea placeholder="اكتب ردك هنا..."></textarea>
+                                    <div class="form-actions">
+                                        <button class="btn-attach"><i class="fas fa-paperclip"></i> إرفاق ملف</button>
+                                        <button class="btn-send"><i class="fas fa-paper-plane"></i> إرسال</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/advanced.js"></script>
+</body>
+</html>
